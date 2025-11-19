@@ -1,0 +1,13 @@
+html,
+body,
+#app {
+  height: 100%;
+}
+
+
+body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: #fff;
+}

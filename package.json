@@ -1,0 +1,47 @@
+{
+  "name": "bm-admin",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build:stage": "vite build --mode development",
+    "build:prod": "vite build --mode production"
+  },
+  "dependencies": {
+    "@amap/amap-jsapi-loader": "^1.0.1",
+    "@iconify-json/ep": "^1.1.14",
+    "@unocss/reset": "^0.57.7",
+    "@vueuse/core": "^10.7.2",
+    "axios": "^1.6.7",
+    "dayjs": "^1.11.10",
+    "element-plus": "^2.5.6",
+    "js-cookie": "^3.0.5",
+    "mockjs": "^1.1.0",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.15",
+    "vue-router": "^4.2.5",
+    "vue-types": "^5.1.1",
+    "xe-utils": "^3.5.20"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^2.6.4",
+    "@iconify-json/carbon": "^1.1.28",
+    "@types/js-cookie": "^3.0.6",
+    "@types/mockjs": "^1.0.10",
+    "@types/node": "^20.11.16",
+    "@unocss/eslint-config": "^0.58.4",
+    "@vitejs/plugin-vue": "^4.6.2",
+    "@vitejs/plugin-vue-jsx": "^3.1.0",
+    "eslint": "^8.56.0",
+    "sass": "^1.71.1",
+    "typescript": "^5.3.3",
+    "unocss": "^0.58.4",
+    "unplugin-auto-import": "^0.17.5",
+    "unplugin-element-plus": "^0.8.0",
+    "unplugin-vue-components": "^0.25.2",
+    "vite": "^4.5.2",
+    "vite-plugin-mock": "^2.9.8",
+    "vite-plugin-svg-icons": "^2.0.1"
+  },
+  "packageManager": "pnpm@10.10.0+sha512.d615db246fe70f25dcfea6d8d73dee782ce23e2245e3c4f6f888249fb568149318637dca73c2c5c8ef2a4ca0d5657fb9567188bfab47f566d1ee6ce987815c39"
+}

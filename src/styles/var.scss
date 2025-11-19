@@ -1,0 +1,96 @@
+@use 'sass:map';
+@use 'sass:math';
+
+$types: primary, success, warning, danger, error, info;
+
+$colors: () !default;
+$colors: map.deep-merge(
+  (
+    'white': #ffffff,
+    'black': #000000,
+    'primary': (
+      'default': #2879FF,
+    ),
+    'success': (
+      'default': #2BA471
+    ),
+    'warning': (
+      'default': #F8961E
+    ),
+    'danger': (
+      'default': #EA0000
+    ),
+    'error': (
+      'default': #EA0000
+    ),
+    'info': (
+      'default': #606266
+    ),
+  ),
+  $colors,
+);
+
+$color-white: map.get($colors, 'white') !default;
+$color-black: map.get($colors, 'black') !default;
+$color-primary: map.get($colors, 'primary', 'default') !default;
+$color-success: map.get($colors, 'success', 'default') !default;
+$color-warning: map.get($colors, 'warning', 'default') !default;
+$color-danger: map.get($colors, 'danger', 'default') !default;
+$color-error: map.get($colors, 'error', 'default') !default;
+$color-info: map.get($colors, 'info', 'default') !default;
+
+@each $type in $types {
+  @for $i from 1 through 9 {
+    $colors: map.deep-merge(
+      (
+        $type: (
+          'light-#{$i}':
+            mix(
+              $color-white,
+              map.get($colors, $type, 'default'),
+              math.percentage(math.div($i, 10))
+            ),
+        ),
+      ),
+      $colors
+    );
+    $colors: map.deep-merge(
+      (
+        $type: (
+          'dark-#{$i}':
+            mix(
+              $color-black,
+              map.get($colors, $type, 'default'),
+              math.percentage(math.div($i, 10))
+            ),
+        ),
+      ),
+      $colors
+    );
+  }
+}
+
+@mixin get-css($name, $value) {
+  --color-#{$name}: #{$value};
+}
+
+:root {
+  @include get-css('white', $color-white);
+  @include get-css('black', $color-black);
+  @each $type in $types {
+    @include get-css('#{$type}', map.get($colors, $type, default));
+    @each $i in (3, 5, 7, 8, 9) {
+      @include get-css('#{$type}-light-#{$i}', map.get($colors, $type, 'light-#{$i}'));
+    }
+    @include get-css('#{$type}-dark-2', map.get($colors, $type, 'dark-2'));
+  }
+}
+
+:root {
+  --color-text-primary: var(--el-text-color-primary);
+  --color-text-regular: var(--el-text-color-regular);
+  --color-text-secondary: var(--el-text-color-secondary);
+  --color-text-placeholder: var(--el-text-color-placeholder);
+  --color-text-disabled: var(--el-text-color-disabled);
+}
+
